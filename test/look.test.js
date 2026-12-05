@@ -56,6 +56,14 @@ test('the glow switch: on by default, off gives the flat style', async () => {
   assert.equal(lookStyle(lookDefaults()), 'glow');
   assert.equal(lookStyle(clampLook({ uiGlowStyle: false })), 'flat');
   assert.equal(clampLook({ uiGlowStyle: 'no' }).uiGlowStyle, true);
-  assert.equal(LOOK_SWITCHES.length, 1);
+  assert.equal(LOOK_SWITCHES.length, 2);
   assert.ok(css.includes(":root[data-style='flat'] .cell .d"), 'style.css has the flat overrides');
+});
+
+test('the frame switch: off by default, on gives data-mark=frame', async () => {
+  const { lookMark } = await import('../public/js/look.js');
+  assert.equal(lookDefaults().uiFrameOnly, false);
+  assert.equal(lookMark(lookDefaults()), 'fill');
+  assert.equal(lookMark(clampLook({ uiFrameOnly: true })), 'frame');
+  assert.ok(css.includes(":root[data-mark='frame'] .cell.same"), 'style.css has the frame overrides');
 });

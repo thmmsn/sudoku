@@ -7,6 +7,7 @@
     if (look && /^[a-z]+$/.test(look.palette)) root.setAttribute('data-palette', look.palette);
     if (look && look.brightness >= 0.2 && look.brightness <= 1) root.style.setProperty('--brightness', look.brightness);
     if (look && (look.style === 'flat' || look.style === 'glow')) root.setAttribute('data-style', look.style);
+    if (look && (look.mark === 'frame' || look.mark === 'fill')) root.setAttribute('data-mark', look.mark);
     // Sizes, lines and colours from the appearance page (look.js).
     if (look && look.vars) {
       for (var k in look.vars) {

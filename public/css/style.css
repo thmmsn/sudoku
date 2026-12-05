@@ -320,9 +320,31 @@ svg {
 .board.marking .notes span:not(.hit) {
   opacity: calc(1 - var(--dim-others, 45) / 100);
 }
+/* --same-bright (0-100) sets how far a marked digit moves from its own
+   colour towards the bright --hi, glow included. Low values keep the
+   screen from flashing when you tap from digit to digit at night. */
+.cell.same {
+  --mk-hi: var(--u-hi);
+  --mk-lo: var(--u-lo);
+}
+.cell.same.given {
+  --mk-hi: var(--d-hi);
+  --mk-lo: var(--d-lo);
+}
 .cell.same .d {
-  background-image: linear-gradient(180deg, var(--hi), var(--accent));
-  filter: drop-shadow(0 0 0.18em var(--accent-glow));
+  background-image: linear-gradient(180deg,
+    color-mix(in srgb, var(--hi) calc(var(--same-bright, 100) * 1%), var(--mk-hi)),
+    color-mix(in srgb, var(--accent) calc(var(--same-bright, 100) * 1%), var(--mk-lo)));
+  filter: drop-shadow(0 0 0.18em color-mix(in srgb, var(--accent-glow) calc(var(--same-bright, 100) * 1%), transparent));
+}
+/* "Bare ramme": marked and selected cells get a thin frame and no fill. */
+:root[data-mark='frame'] .cell.same {
+  background-image: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) calc(var(--wash, 26) * 2%), transparent);
+}
+:root[data-mark='frame'] .cell.selected {
+  background-image: none;
+  box-shadow: inset 0 0 0 1.5px var(--accent-ring);
 }
 .cell.wrong .d {
   background-image: linear-gradient(180deg, var(--err), color-mix(in srgb, var(--err) 55%, black));
@@ -368,9 +390,9 @@ svg {
   font-weight: var(--note-w, 400);
 }
 .notes span.hit {
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) calc(var(--same-bright, 100) * 1%), var(--note));
   font-weight: 500;
-  text-shadow: 0 0 0.5em var(--accent-glow);
+  text-shadow: 0 0 0.5em color-mix(in srgb, var(--accent-glow) calc(var(--same-bright, 100) * 1%), transparent);
 }
 
 .pad {
@@ -396,8 +418,10 @@ svg {
 }
 .pad .key:active,
 .pad .key.focus {
-  background-image: linear-gradient(180deg, var(--hi), var(--accent));
-  filter: drop-shadow(0 0 6px var(--accent-glow));
+  background-image: linear-gradient(180deg,
+    color-mix(in srgb, var(--hi) calc(var(--same-bright, 100) * 1%), var(--d-hi)),
+    color-mix(in srgb, var(--accent) calc(var(--same-bright, 100) * 1%), var(--d-lo)));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent-glow) calc(var(--same-bright, 100) * 1%), transparent));
 }
 .pad.notes-mode .key {
   background-image: linear-gradient(180deg, var(--u-hi), var(--u-lo));
@@ -1109,9 +1133,14 @@ input[type='color']::-moz-color-swatch {
 :root[data-style='flat'] .cell.given .d {
   color: var(--given);
 }
-:root[data-style='flat'] .cell.same .d,
 :root[data-style='flat'] .board.solved .cell .d {
   color: var(--hi);
+}
+:root[data-style='flat'] .cell.same .d {
+  color: color-mix(in srgb, var(--hi) calc(var(--same-bright, 100) * 1%), var(--user));
+}
+:root[data-style='flat'] .cell.same.given .d {
+  color: color-mix(in srgb, var(--hi) calc(var(--same-bright, 100) * 1%), var(--given));
 }
 :root[data-style='flat'] .cell.wrong .d {
   color: var(--err);
@@ -1127,7 +1156,7 @@ input[type='color']::-moz-color-swatch {
 }
 :root[data-style='flat'] .pad .key:active,
 :root[data-style='flat'] .pad .key.focus {
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) calc(var(--same-bright, 100) * 1%), var(--given));
 }
 :root[data-style='flat'] .page h1 {
   color: var(--ui-on);

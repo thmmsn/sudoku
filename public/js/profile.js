@@ -44,7 +44,7 @@ export function applySettings(s) {
   root.style.setProperty('--brightness', s.brightness);
   const vars = applyLook(s);
   // boot.js applies this before paint
-  local.set('look', { palette: s.palette, brightness: s.brightness, style: root.getAttribute('data-style'), vars });
+  local.set('look', { palette: s.palette, brightness: s.brightness, style: root.getAttribute('data-style'), mark: root.getAttribute('data-mark'), vars });
 }
 
 function emptyProfile(name) {

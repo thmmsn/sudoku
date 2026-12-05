@@ -23,7 +23,8 @@ export const LOOK_NUMBERS = [
   { group: 'linjer', key: 'uiFrame', label: 'ramme', css: '--frame-w', min: 0, max: 6, step: 0.5, def: 1, unit: 'px' },
   { group: 'linjer', key: 'uiRadius', label: 'runde hjørner', css: '--radius', min: 0, max: 24, step: 1, def: 12, unit: 'px' },
 
-  { group: 'markering', key: 'uiWash', label: 'like tall, bakgrunn', css: '--wash', min: 0, max: 60, step: 1, def: 26, show: (v) => `${v} %` },
+  { group: 'markering', key: 'uiSameBright', label: 'like tall, lysstyrke', css: '--same-bright', min: 0, max: 100, step: 5, def: 100, show: (v) => `${v} %` },
+  { group: 'markering', key: 'uiWash', label: 'like tall, flate eller ramme', css: '--wash', min: 0, max: 60, step: 1, def: 26, show: (v) => `${v} %` },
   { group: 'markering', key: 'uiDimOthers', label: 'demp andre tall', css: '--dim-others', min: 0, max: 85, step: 5, def: 45, show: (v) => `${v} %` },
   { group: 'markering', key: 'uiSel', label: 'valgt rute, bakgrunn', css: '--sel-wash', min: 0, max: 60, step: 1, def: 30, show: (v) => `${v} %` },
 
@@ -45,7 +46,11 @@ export const LOOK_COLORS = [
 ];
 
 /** On/off. uiGlowStyle off = traditional flat CSS: no gradients, glow, glass or rounded corners. */
-export const LOOK_SWITCHES = [{ group: 'stil', key: 'uiGlowStyle', label: 'glød og glans', def: true }];
+/** uiFrameOnly on = marked and selected cells get only a frame (data-mark='frame' on <html>). */
+export const LOOK_SWITCHES = [
+  { group: 'stil', key: 'uiGlowStyle', label: 'glød og glans', def: true },
+  { group: 'markering', key: 'uiFrameOnly', label: 'bare ramme', def: false },
+];
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -60,6 +65,11 @@ export function lookDefaults() {
 /** 'glow' or 'flat', set as data-style on <html>. */
 export function lookStyle(settings) {
   return settings.uiGlowStyle === false ? 'flat' : 'glow';
+}
+
+/** 'frame' or 'fill', set as data-mark on <html>. */
+export function lookMark(settings) {
+  return settings.uiFrameOnly === true ? 'frame' : 'fill';
 }
 
 /** The colour keys, emptied: a new palette starts from its own colours. */
@@ -94,6 +104,7 @@ export function lookVars(settings) {
 /** Puts the variables on <html>; colours that follow the palette are removed. */
 export function applyLook(settings, root = document.documentElement) {
   root.setAttribute('data-style', lookStyle(settings));
+  root.setAttribute('data-mark', lookMark(settings));
   const vars = lookVars(settings);
   for (const n of LOOK_NUMBERS) root.style.setProperty(n.css, vars[n.css]);
   for (const c of LOOK_COLORS) {
