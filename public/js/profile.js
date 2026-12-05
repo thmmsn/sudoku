@@ -7,7 +7,7 @@ import { h, icons, normalizeUsername } from './dom.js';
 import { api, mirrorProfile, mirroredProfile, queueGame, flushQueue, local, localCurrent, setLocalCurrent } from './api.js';
 import { BoardView } from './board-view.js';
 import { renderImport, renderStats } from './pages.js';
-import { lookDefaults, clampLook, applyLook, colorResets, renderLookPanel } from './look.js';
+import { lookDefaults, clampLook, applyLook, colorResets, renderLookPanel, LOOK_NUMBERS } from './look.js';
 import { validatePuzzle, grade, puzzleId, solve, DIFFICULTIES, DIFFICULTY_LABELS } from './engine.js';
 import { solvedPuzzles } from './stats.js';
 
@@ -366,6 +366,12 @@ export async function renderProfile(app, rawName) {
     const bright = h('input', { type: 'range', min: 0.2, max: 1, step: 0.05, value: ctx.settings.brightness, 'aria-label': 'Lysstyrke' });
     bright.addEventListener('input', () => ctx.updateSettings({ brightness: Number(bright.value) }));
 
+    // How much the other digits dim while equal digits are marked: the
+    // difference between marked and unmarked. Same setting as in utseende.
+    const dimSpec = LOOK_NUMBERS.find((n) => n.key === 'uiDimOthers');
+    const dim = h('input', { type: 'range', min: dimSpec.min, max: dimSpec.max, step: dimSpec.step, value: ctx.settings.uiDimOthers, 'aria-label': 'Forskjell mellom markerte og andre tall' });
+    dim.addEventListener('input', () => ctx.updateSettings({ uiDimOthers: Number(dim.value) }));
+
     // On/off switches: the knob slides right and lights up when on.
     const toggle = (key, text) => {
       const input = h('input', { type: 'checkbox', role: 'switch' });
@@ -396,6 +402,7 @@ export async function renderProfile(app, rawName) {
       levelPicker,
       swatches,
       h('div', { class: 'bright' }, icons.sun(), bright),
+      h('div', { class: 'bright' }, icons.contrast(), dim),
       toggle('highlightSame', 'marker like tall'),
       toggle('autoRemoveNotes', 'rydd notater'),
       h('nav', { class: 'links' },

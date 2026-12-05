@@ -31,6 +31,7 @@ Menyen (⋯) åpnes som et ark nederst:
 - nivå 1 (lettest) til 5 (vanskeligst). Å trykke på et nivå velger det bare, brettet byttes først med **nytt brett**
 - fem fargepaletter: svart (standard), rødt nattlys, rav, blå og lys
 - lysstyrke, som demper alt unntatt svart
+- forskjell, som bestemmer hvor mye de andre tallene dempes når like tall er markert (samme innstilling som «demp andre tall» i utseende)
 - av/på-brytere for «marker like tall» og «rydd notater»
 - **utseende**: et panel over nedre halvdel av skjermen mens ditt eget brett krymper inn i øvre halvdel, så hver endring vises på brettet med en gang
 - importer og statistikk
