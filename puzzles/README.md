@@ -6,8 +6,9 @@ Serveren leser filene som ligger rett i denne mappen (`.csv`, `.txt`, `.json`, `
 | --- | ---: | --- |
 | `bibliotek.jsonl` | 1077 | Hovedsamlingen. JSON-linjer med `id`, `clues`, `puzzle`, `solution`, `difficulty`, `sym`, sortert etter antall gitte tall (22–32). Var tidligere delt i `chunk_aa.json` … `chunk_ak.json`. |
 | `ekstra.csv` | 110 | Bare brett, uten løsning og nivå (header `puzzle`). Var `2.csv`. |
+| `veldig-lett.jsonl` | 300 | Nivå 1, laget med generatoren (frø 20261205). Minst 36 gitte tall, og alltid minst fire skjulte singler i boks å velge mellom. |
 
-Til sammen 1187 unike brett. Nivået i filen brukes hvis det finnes, ellers graderes brettet.
+Til sammen 1487 unike brett. Nivået i filen brukes hvis det finnes, ellers graderes brettet.
 
 Legg til brett ved å legge en ny fil her i et av formatene under og starte serveren på nytt. Med Docker er mappen montert inn, så det holder med en omstart.
 

@@ -215,14 +215,23 @@ export function solve(puzzle, limit = 2, random = null) {
 // The grader repeatedly applies the easiest technique that makes progress. The
 // difficulty of the puzzle is the hardest technique it ever needed:
 //
-//   level 1  hidden single                         -> very-easy
-//   level 2  naked single                          -> easy
+//   level 1  hidden single in a box, at least VERY_EASY_GIVENS givens
+//            and at every step EASY_CHOICES such moves  -> very-easy
+//   level 2  hidden single in a row or column, naked single,
+//            or box singles with fewer givens or moves  -> easy
 //   level 3  locked candidates (pointing/claiming) -> medium
 //   level 4  naked/hidden pairs and triples        -> hard
 //   level 5  X-wing, swordfish, or stuck           -> very-hard
 
+// A very easy puzzle gives at least VERY_EASY_GIVENS digits and never makes the
+// player hunt for the one move that works: there are always EASY_CHOICES hidden
+// singles in boxes to choose from.
+export const VERY_EASY_GIVENS = 36;
+export const EASY_CHOICES = 4;
+
 export const TECHNIQUES = {
-  hiddenSingle: { level: 1, label: 'Skjult singel' },
+  boxSingle: { level: 1, label: 'Skjult singel i boks' },
+  hiddenSingle: { level: 2, label: 'Skjult singel' },
   nakedSingle: { level: 2, label: 'Naken singel' },
   lockedCandidates: { level: 3, label: 'Låste kandidater' },
   nakedPair: { level: 4, label: 'Nakent par' },
@@ -284,6 +293,41 @@ class LogicState {
   broken() {
     for (let i = 0; i < 81; i++) if (!this.g[i] && !this.cands[i]) return true;
     return false;
+  }
+
+  /** Hidden singles in boxes: [[index, digit], ...]. */
+  boxSingles(first = false) {
+    const out = [];
+    for (let u = 18; u < 27; u++) {
+      const unit = UNITS[u];
+      for (let d = 1; d <= 9; d++) {
+        const bit = 1 << (d - 1);
+        let pos = -1;
+        let n = 0;
+        for (const i of unit) {
+          if (this.g[i] === d) {
+            n = -1;
+            break;
+          }
+          if (this.cands[i] & bit) {
+            pos = i;
+            n++;
+          }
+        }
+        if (n === 1) {
+          out.push([pos, d]);
+          if (first) return out;
+        }
+      }
+    }
+    return out;
+  }
+
+  boxSingle() {
+    const [m] = this.boxSingles(true);
+    if (!m) return false;
+    this.place(m[0], m[1]);
+    return true;
   }
 
   hiddenSingle() {
@@ -433,6 +477,7 @@ class LogicState {
 }
 
 const STEPS = [
+  ['boxSingle', (s) => s.boxSingle()],
   ['hiddenSingle', (s) => s.hiddenSingle()],
   ['nakedSingle', (s) => s.nakedSingle()],
   ['lockedCandidates', (s) => s.lockedCandidates()],
@@ -451,9 +496,13 @@ const STEPS = [
 export function grade(puzzle) {
   const state = new LogicState(typeof puzzle === 'string' ? toArray(puzzle) : puzzle);
   const used = {};
-  let level = 1;
+  let level = state.g.filter(Boolean).length >= VERY_EASY_GIVENS ? 1 : 2;
   while (!state.solved()) {
     if (state.broken()) break;
+    // While the puzzle is still very easy, there must be several moves to pick from.
+    if (level === 1 && state.boxSingles().length < Math.min(EASY_CHOICES, state.g.filter((v) => !v).length)) {
+      level = 2;
+    }
     let applied = null;
     for (const [name, fn] of STEPS) {
       if (fn(state)) {

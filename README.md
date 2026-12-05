@@ -104,7 +104,7 @@ Krever Node 20.11 eller nyere. Ingen avhengigheter. I tillegg til variablene ove
 
 ## Brett
 
-Biblioteket er filene i `puzzles/`: 1187 unike brett (`bibliotek.jsonl` og `ekstra.csv`), alle med løsning (løseren fyller inn der filen mangler den). Eksempelfilene i `puzzles/eksempler/` lastes ikke inn. Se `puzzles/README.md`. Nytt brett tar et brett du ikke har løst på valgt nivå. Når alle er løst, gjentas de. Generatoren brukes bare hvis et nivå er helt tomt.
+Biblioteket er filene i `puzzles/`: 1487 unike brett (`bibliotek.jsonl`, `ekstra.csv` og `veldig-lett.jsonl`), alle med løsning (løseren fyller inn der filen mangler den). Eksempelfilene i `puzzles/eksempler/` lastes ikke inn. Se `puzzles/README.md`. Nytt brett tar et brett du ikke har løst på valgt nivå. Når alle er løst, gjentas de. Generatoren brukes bare hvis et nivå er helt tomt.
 
 Egne brett legges inn under **importer**:
 
@@ -140,13 +140,15 @@ Motoren løser brettet slik et menneske ville gjort det, og bruker alltid den en
 
 | Nivå | Teknikk                                    | Etikett     |
 | ---- | ------------------------------------------ | ----------- |
-| 1    | Skjult singel                              | `very-easy` |
-| 2    | Naken singel                               | `easy`      |
+| 1    | Skjult singel i boks, se under             | `very-easy` |
+| 2    | Skjult singel i rad eller kolonne, naken singel | `easy` |
 | 3    | Låste kandidater (pointing/claiming)       | `medium`    |
 | 4    | Nakne/skjulte par og tripler               | `hard`      |
 | 5    | X-wing, swordfish, eller ikke løsbar logisk | `very-hard` |
 
 I spillet heter nivåene *Veldig lett, Lett, Middels, Vanskelig, Ekspert*: Adressas fire navn, med «Veldig lett» lagt til foran.
+
+Nivå 1 krever i tillegg minst 36 gitte tall, og at det hele veien finnes minst fire skjulte singler i boks å velge mellom. Spilleren skal aldri måtte lete etter det ene trekket som går. Et brett som bare trenger skjulte singler i boks, men har færre gitte tall eller færre valg, er nivå 2.
 
 I `bibliotek.jsonl` stemmer dette med alle 845 etikettene. Nesten alle (227 av 232) brettene merket `unknown` havner på nivå 5.
 
@@ -183,7 +185,7 @@ Fordi profilene er åpne med vilje, kan hvem som helst endre eller slette en pro
 ## Struktur
 
 ```
-puzzles/                 brettene: bibliotek.jsonl, ekstra.csv, eksempler/ (se puzzles/README.md)
+puzzles/                 brettene: bibliotek.jsonl, ekstra.csv, veldig-lett.jsonl, eksempler/ (se puzzles/README.md)
 public/index.html        ett HTML-skall for / og /<brukernavn>
 public/css/style.css     alt utseende og fargepalettene
 public/js/main.js        ruter: forside eller profil

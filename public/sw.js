@@ -9,7 +9,7 @@
 // copy of the profile and the game in progress in localStorage, and queues
 // finished games until the server can be reached.
 
-const CACHE = 'sudoku-v4';
+const CACHE = 'sudoku-v5';
 
 // Keep in sync with public/ (test/pwa.test.js checks it).
 const PRECACHE = [
