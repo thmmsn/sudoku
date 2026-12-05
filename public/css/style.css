@@ -691,12 +691,17 @@ input[type='range']::-moz-range-thumb {
   padding: max(8px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
 }
 .back {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   margin-left: -12px;
-  color: var(--ui);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ui-on);
 }
 .back svg {
   width: 22px;

@@ -53,7 +53,7 @@ export function renderImport(ctx) {
     clearTimeout(timer);
     timer = setTimeout(() => {
       const { entries, errors } = parseImport(textarea.value);
-      status.textContent = textarea.value.trim() ? `${fmt(entries.length)} brett${errors.length ? ` · ${fmt(errors.length)} ugyldige linjer` : ''}` : '';
+      status.textContent = textarea.value.trim() ? `${fmt(entries.length)} brett${errors.length ? `, ${fmt(errors.length)} ugyldige linjer` : ''}` : '';
     }, 250);
   });
 
@@ -81,7 +81,7 @@ export function renderImport(ctx) {
         const parts = [`${fmt(r.added.length)} lagt til`];
         if (r.duplicates) parts.push(`${fmt(r.duplicates)} fantes`);
         if (r.invalid.length) parts.push(`${fmt(r.invalid.length)} avvist`);
-        status.replaceChildren(parts.join(' · '));
+        status.replaceChildren(parts.join(', '));
         if (r.invalid.length) status.append(h('ul', { class: 'errors' }, r.invalid.slice(0, 30).map((x) => h('li', {}, `${x.line}: ${x.error}`))));
         if (r.added.length) {
           textarea.value = '';
@@ -137,7 +137,7 @@ function puzzleList(ctx, rerender) {
       'text/csv',
     );
   return h('div', {},
-    h('h2', {}, `mine brett · ${fmt(puzzles.length)}`),
+    h('h2', {}, `mine brett (${fmt(puzzles.length)})`),
     h('table', {},
       h('tbody', {}, puzzles.slice(0, 300).map((p) =>
         h('tr', {},

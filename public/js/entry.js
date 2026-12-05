@@ -92,14 +92,14 @@ export function entryEditor({ draftKey, onSave }) {
     const n = values.filter(Boolean).length;
     const bad = clashes();
     if (bad.size) result = { count: 0, text: 'to like tall i samme rad, kolonne eller boks' };
-    else if (n < MIN_GIVENS) result = { count: -1, text: n ? `${n} tall · minst ${MIN_GIVENS}` : '' };
+    else if (n < MIN_GIVENS) result = { count: -1, text: n ? `${n} tall, minst ${MIN_GIVENS}` : '' };
     else {
       const r = solve(values, 2);
       result = r.count === 1
-        ? { count: 1, text: `${n} tall · én løsning` }
+        ? { count: 1, text: `${n} tall, én løsning` }
         : r.count === 0
-          ? { count: 0, text: `${n} tall · ingen løsning` }
-          : { count: 2, text: `${n} tall · flere løsninger` };
+          ? { count: 0, text: `${n} tall, ingen løsning` }
+          : { count: 2, text: `${n} tall, flere løsninger` };
     }
     status.textContent = result.text;
     status.classList.toggle('bad', result.count === 0);

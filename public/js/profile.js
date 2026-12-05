@@ -58,7 +58,7 @@ export async function renderProfile(app, rawName) {
     location.replace('/');
     return;
   }
-  document.title = `Sudoku · ${name}`;
+  document.title = `Sudoku ${name}`;
   local.set('lastProfile', name); // an installed app opens here next time
 
   let profile;
@@ -418,7 +418,7 @@ export async function renderProfile(app, rawName) {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeMenu();
-      if (tune) location.hash = '#spill';
+      if (location.hash && location.hash !== '#spill') location.hash = '#spill'; // out of #importer, #statistikk and #utseende
     }
   });
 

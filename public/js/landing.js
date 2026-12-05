@@ -34,7 +34,7 @@ export function renderLanding(app) {
     'aria-label': 'Brukernavn',
     value: last || undefined,
   });
-  const error = h('p', { class: 'hint', role: 'alert', hidden: true }, 'a–z 0–9 æ ø å - _ · 2–30 tegn');
+  const error = h('p', { class: 'hint', role: 'alert', hidden: true }, 'bokstaver, tall, - og _, 2 til 30 tegn');
   const offlineNote = offline ? h('p', { class: 'hint' }, 'uten nett') : null;
   input.addEventListener('input', () => (error.hidden = true));
   const best = h('div', { class: 'best' });
@@ -69,6 +69,6 @@ export function renderLanding(app) {
         h('tbody', {}, rows.map(([level, list]) =>
           h('tr', {},
             h('td', { class: 'lvl' }, String(level)),
-            h('td', {}, list.slice(0, 3).map((x, k) => [k ? h('span', { class: 'sep' }, ' · ') : null, h('span', { class: 't' }, formatTime(x.seconds)), ' ', x.name])))))));
+            h('td', {}, list.slice(0, 3).map((x, k) => [k ? h('span', { class: 'sep' }, ', ') : null, h('span', { class: 't' }, formatTime(x.seconds)), ' ', x.name])))))));
   }).catch(() => {});
 }
