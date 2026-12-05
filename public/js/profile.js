@@ -190,7 +190,7 @@ export async function renderProfile(app, rawName) {
 
   let board = null;
   let pendingStart = null;
-  let level = profile.current?.difficulty || local.get('level') || 'easy';
+  let level = [profile.current?.difficulty, local.get('level')].find((d) => DIFFICULTIES.includes(d)) || 'easy';
 
   /** Imported puzzles are stored without their solution; the solver finds it. */
   const solutionOf = (p) => p.solution || solve(p.puzzle, 1).solution;
@@ -308,22 +308,22 @@ export async function renderProfile(app, rawName) {
 
   function openMenu() {
     board?.hold(true);
-    const current = board?.game?.meta.difficulty;
-
-    const levels = h('div', { class: 'levels', role: 'group', 'aria-label': 'Nytt brett' },
+    // Picking a level only marks it. «nytt brett» starts a board on that level.
+    const levels = h('div', { class: 'levels', role: 'group', 'aria-label': 'Nivå' },
       DIFFICULTIES.map((d, k) =>
         h('button', {
           type: 'button',
-          'aria-label': `Nytt brett, ${DIFFICULTY_LABELS[d].toLowerCase()}`,
-          'aria-pressed': String(d === current),
-          onclick: () => {
-            closeMenu();
-            newGame(d);
+          'aria-label': DIFFICULTY_LABELS[d],
+          'aria-pressed': String(d === level),
+          onclick: (e) => {
+            level = d;
+            local.set('level', d);
+            for (const b of levels.children) b.setAttribute('aria-pressed', String(b === e.currentTarget));
           },
         }, String(k + 1))));
 
     // The two things most often wanted: start this board over, or get a new
-    // one on the same level. Below them, a new board on a chosen level.
+    // one on the chosen level. Below them, the level.
     const actions = h('div', { class: 'actions' },
       board?.game && !board.finished
         ? h('button', {
@@ -341,11 +341,11 @@ export async function renderProfile(app, rawName) {
         class: 'btn',
         onclick: () => {
           closeMenu();
-          newGame(current || level);
+          newGame(level);
         },
       }, 'nytt brett'));
     const levelPicker = h('div', { class: 'level-picker' },
-      h('p', { class: 'caption' }, 'nytt brett på nivå'),
+      h('p', { class: 'caption' }, 'nivå'),
       levels,
       h('div', { class: 'level-scale', 'aria-hidden': 'true' }, h('span', {}, 'lettest'), h('span', {}, 'vanskeligst')));
 

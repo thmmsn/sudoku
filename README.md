@@ -27,8 +27,8 @@ Visningen er låst til skjermen: ingenting ruller, zoomer eller kan dras bort. B
 
 Menyen (⋯) åpnes som et ark nederst:
 
-- **start på nytt** (tømmer dine tall og notater på dette brettet, kan angres) og **nytt brett** (samme nivå)
-- nytt brett på et valgt nivå, 1 (lettest) til 5 (vanskeligst)
+- **start på nytt** (tømmer dine tall og notater på dette brettet, kan angres) og **nytt brett** (på nivået som er valgt under)
+- nivå 1 (lettest) til 5 (vanskeligst). Å trykke på et nivå velger det bare, brettet byttes først med **nytt brett**
 - fem fargepaletter: svart (standard), rødt nattlys, rav, blå og lys
 - lysstyrke, som demper alt unntatt svart
 - av/på-brytere for «marker like tall» og «rydd notater»
