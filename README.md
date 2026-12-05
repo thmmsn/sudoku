@@ -33,7 +33,7 @@ Menyen (⋯) åpnes som et ark nederst:
 - lysstyrke, som demper alt unntatt svart
 - forskjell, som bestemmer hvor mye de andre tallene dempes når like tall er markert (samme innstilling som «demp andre tall» i utseende)
 - av/på-brytere for «marker like tall» og «rydd notater»
-- **utseende**: et panel over nedre halvdel av skjermen mens ditt eget brett krymper inn i øvre halvdel, så hver endring vises på brettet med en gang
+- **utseende**: et panel som legger seg over nedre del av skjermen. Brettet bak beholder sin vanlige størrelse, så hver endring vises slik den faktisk blir
 - importer og statistikk
 - hint, nederst: **notater** fyller inn alle mulige kandidater, **fjern** tar bort kandidater fra notatene dine ett logisk steg om gangen, og **tall** setter inn ett riktig tall
 

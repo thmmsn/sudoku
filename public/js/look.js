@@ -128,8 +128,8 @@ function paletteColor(css) {
 // ---------------------------------------------------------------------------
 // The panel (#utseende)
 //
-// A sheet over the lower half of the screen while your own game shrinks into
-// the upper half, so every change shows on the real board as you make it.
+// A sheet over the lower part of the screen. Your own game keeps its real
+// size behind it, so every change shows on the real board as you make it.
 
 const GROUPS = [
   ['stil', 'stil'],

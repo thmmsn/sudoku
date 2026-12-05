@@ -430,8 +430,8 @@ export async function renderProfile(app, rawName) {
   });
 
   // ---------------------------------------------------------------------------
-  // Appearance (#utseende): a panel over the lower half while the game shrinks
-  // into the upper half, so every change shows on your own board at once.
+  // Appearance (#utseende): a panel over the lower part of the screen. The game
+  // keeps its real size behind it, so every change shows on your own board.
 
   let tune = null;
 

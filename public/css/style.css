@@ -982,20 +982,13 @@ td.dim {
    Appearance page (#utseende)
    ========================================================================== */
 
-/* The panel covers the lower half; the game shrinks into the upper half
-   and shows every change as it is made. */
+/* The panel lies over the lower part of the screen. The game keeps its real
+   size and place, so every change shows exactly as it will look. */
 :root {
-  --tune-h: 52dvh;
-}
-.game-page.tuning .game {
-  --w: min(100vw - 12px, 100dvh - var(--tune-h) - 96px, 560px);
-  height: calc(100% - var(--tune-h));
+  --tune-h: 46dvh;
 }
 .game-page.tuning .tools {
-  display: none;
-}
-.game-page.tuning .pad {
-  margin-top: 6px;
+  pointer-events: none;
 }
 .tune {
   position: fixed;
